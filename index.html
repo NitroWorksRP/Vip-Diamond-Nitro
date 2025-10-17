@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP DIAMOND NITRO</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #0d1117 0%, #161b22 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 191, 255, 0.4), 0 0 100px rgba(0, 191, 255, 0.2);
+            max-width: 900px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            border: 2px solid #00bfff;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #00bfff, #0080ff, #00bfff);
+            box-shadow: 0 0 20px #00bfff;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0a0e27, #1a1f3a);
+            padding: 30px;
+            text-align: center;
+            border-bottom: 2px solid #00bfff;
+            box-shadow: 0 5px 20px rgba(0, 191, 255, 0.3);
+        }
+
+        .header h1 {
+            color: #00bfff;
+            font-size: 2.5em;
+            font-weight: bold;
+            text-shadow: 0 0 30px rgba(0, 191, 255, 0.8), 0 0 60px rgba(0, 191, 255, 0.4);
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .price-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .price-option {
+            background: rgba(0, 191, 255, 0.15);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 1px solid rgba(0, 191, 255, 0.4);
+            backdrop-filter: blur(10px);
+        }
+
+        .price-label {
+            color: #00bfff;
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .price {
+            color: #fff;
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .content {
+            padding: 30px;
+            color: #fff;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            color: #00bfff;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+        }
+
+        .benefit-item, .discount-item {
+            background: rgba(0, 191, 255, 0.15);
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 191, 255, 0.4);
+            transition: transform 0.3s ease;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.25);
+        }
+
+        .benefit-item:hover, .discount-item:hover {
+            transform: translateX(5px);
+            background: rgba(0, 191, 255, 0.25);
+            border-color: #00bfff;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.5);
+        }
+
+        .emoji {
+            font-size: 1.3em;
+        }
+
+        .benefit-text {
+            flex: 1;
+        }
+
+        .value {
+            color: #00ffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #ff4444;
+            margin-right: 5px;
+        }
+
+        .new-price {
+            color: #00ffff;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.7);
+        }
+
+        .discount-badge {
+            background: #00bfff;
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.85em;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(0, 191, 255, 0.9);
+        }
+
+        .tag {
+            background: #ff6b6b;
+            color: #fff;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-size: 0.75em;
+            font-weight: bold;
+        }
+
+        .bonus-section {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.25), rgba(0, 128, 255, 0.25));
+            padding: 20px;
+            border-radius: 15px;
+            border: 2px solid #00bfff;
+            box-shadow: 0 0 30px rgba(0, 191, 255, 0.4);
+        }
+
+        .bonus-item {
+            padding: 8px 0;
+            color: #fff;
+        }
+
+        h4 {
+            color: #00ffff;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+            
+            .price {
+                font-size: 1.4em;
+            }
+            
+            .section-title {
+                font-size: 1.2em;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="card">
+        <div class="header">
+            <h1>🔷 VIP DIAMOND NITRO 🔷</h1>
+            <div class="price-container">
+                <div class="price-option">
+                    <div class="price-label">💎 Versión Mensual</div>
+                    <div class="price">50.000€</div>
+                </div>
+                <div class="price-option">
+                    <div class="price-label">⭐ Versión Permanente</div>
+                    <div class="price">600.000€</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <div class="section-title">✨ BENEFICIOS INCLUIDOS GRATIS</div>
+                <div class="benefit-item">
+                    <span class="emoji">🍽️</span>
+                    <span class="benefit-text">Comida gratuita: <span class="value">10 unidades semanales</span></span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🥤</span>
+                    <span class="benefit-text">Bebida gratuita: <span class="value">10 unidades semanales</span></span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🎵</span>
+                    <span class="benefit-text">Elegir música: <span class="value">3 canciones diarias
+                        
+                    </span></span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🎱</span>
+                    <span class="benefit-text">Billar: <span class="value">Ilimitado</span></span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🧹</span>
+                    <span class="benefit-text">Limpiezas gratis: <span class="value">2 semanales</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🔧</span>
+                    <span class="benefit-text">Kit de reparación gratis: <span class="value">1 semanal</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🧸</span>
+                    <span class="benefit-text">Peluche exclusivo gratis: <span class="value">1 mensual</span>
+                </div>
+                <div class="benefit-item">
+                    <span class="emoji">🙍</span>
+                    <span class="benefit-text">Dos personas invitadas: <span class="value">1 vez al día</span>
+                </div>
+                 </div>
+
+            <div class="section">
+                <div class="section-title">💰 DESCUENTOS EXCLUSIVOS</div>
+                
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Servicios de Mantenimiento:</h4>
+                    <div class="discount-item">
+                        <span class="emoji">🧹</span>
+                        <span class="benefit-text">
+                            Limpieza: <span class="old-price">200€</span> → <span class="new-price">140€</span>
+                        </span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                    <div class="discount-item">
+                        <span class="emoji">🔧</span>
+                        <span class="benefit-text">
+                            Reparación: <span class="old-price">600€</span> → <span class="new-price">480€</span>
+                        </span>
+                        <span class="discount-badge">20% OFF</span>
+                    </div>
+                    <div class="discount-item">
+                        <span class="emoji">🛠️</span>
+                        <span class="benefit-text">
+                            Reparación + Limpieza: <span class="old-price">800€</span> → <span class="new-price">560€</span>
+                        </span>
+                        <span class="discount-badge">30% OFF</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Productos Premium:</h4>
+                    <div class="discount-item">
+                        <span class="emoji">🧰</span>
+                        <span class="benefit-text">
+                            Kit de reparación: <span class="old-price">500€</span> → <span class="new-price">400€</span>
+                        </span>
+                        <span class="discount-badge">20% OFF</span>
+                    </div>
+                    <div class="discount-item">
+                        <span class="emoji">🧰</span>
+                        <span class="benefit-text">
+                            Kit personalizado: <span class="old-price">500€</span> → <span class="new-price">400€</span>
+                        </span>
+                        <span class="discount-badge">20% OFF</span>
+                    </div>
+                    <div class="discount-item">
+                        <span class="emoji">🧸</span>
+                        <span class="benefit-text">
+                            Peluche exclusivo: <span class="old-price">750€</span> → <span class="new-price">600€</span>
+                        </span>
+                        <span class="discount-badge">20% OFF</span>
+                    </div>
+                </div>
+
+                <div style="margin-bottom: 20px;">
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Tuning y Mejoras:</h4>
+                    <div class="discount-item">
+                        <span class="emoji">⚡</span>
+                        <span class="benefit-text">
+                            Rendimiento: <span class="old-price">5%</span> → <span class="new-price">4% del precio del coche</span>
+                        </span>
+                    </div>
+                    <div class="discount-item">
+                        <span class="emoji">🏁</span>
+                        <span class="benefit-text">
+                            Full Tuning: <span class="old-price">20%</span> → <span class="new-price">18% del precio del coche</span>
+                        </span>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 style="color: #00d4ff; margin-bottom: 10px;">Servicios de Emergencia:</h4>
+                    <div class="discount-item">
+                        <span class="emoji">🚛</span>
+                        <span class="benefit-text">
+                            Grúa: <span class="old-price">600€/km</span> → <span class="new-price">480€/km</span>
+                        </span>
+                        <span class="discount-badge">20% OFF</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="bonus-section">
+                    <div class="section-title">🎁 BONUS ADICIONALES</div>
+                    <div class="bonus-item">✓ Prioridad en todas las solicitudes de servicio</div>
+                    <div class="bonus-item">✓ Acceso anticipado a nuevos servicios y productos</div>
+                    <div class="bonus-item">✓ Soporte VIP 24/7</div>
+                    <div class="bonus-item">✓ Etiqueta/insignia VIP exclusiva en perfil</div>        
+                    <div class="bonus-item">✓ Acceso a eventos o contenido limitado exclusivo</div>                            
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
